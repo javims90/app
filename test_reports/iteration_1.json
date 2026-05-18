@@ -1,0 +1,34 @@
+{
+  "summary": "Tested backend (12 pytest cases, 10/12 passed) and frontend smoke (login + dashboard verified). Auth (login/register/me/logout/refresh), curriculum and progress endpoints work. Login UI works with admin credentials; dashboard renders all 6 level cards (A1-C2) with progress bars, sidebar shows streak/user/logout. Two issues identified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/curriculum", "issue": "C1 and C2 levels have only 7 lessons each; spec requires 8-10 lessons per level. A1=9, A2=8, B1=8, B2=8, C1=7, C2=7"},
+      {"endpoint": "/api/auth/register", "issue": "Email is silently lowercased server-side. Acceptable but should be documented; minor UX detail"}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Add 1-3 more lessons to C1 and C2 levels in /app/backend/curriculum.py to meet 8-10 lessons/level requirement"
+  ],
+  "critical_code_review_comments": [
+    "server.py uses deprecated FastAPI @app.on_event('startup'/'shutdown'); migrate to lifespan handlers",
+    "Cookies set with secure=True and samesite='none' hard-coded; fine for HTTPS preview but will break local HTTP dev",
+    "CORS uses FRONTEND_URL env but backend/.env also has CORS_ORIGINS='*' (unused) — remove dead config",
+    "/api/curriculum exposes 'correct' answer indices, allowing client-side cheating; acceptable for prototype, but flag for production",
+    "Streak logic resets to 1 on first lesson; if user already had last_active=today with streak=5, completing another lesson same day keeps streak (good), but first-ever lesson resets a possibly-pre-set streak to 1 (edge case)"
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "83% (10/12)", "frontend": "smoke-tested login + dashboard render OK"},
+  "test_credentials": "admin@example.com / admin123 (works, seeded)",
+  "seed_data_creation": "Created TEST_<uuid>@example.com users during register tests (not cleaned up)",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest at /app/backend/tests/backend_test.py is the regression suite. C1/C2 lesson count mismatch is the only functional gap. Frontend full lesson flow (option->next->result XP) was not exhaustively clicked through due to timing but backend /progress/complete returns earned_xp and lesson_completed=true correctly, and Dashboard reflects progress (admin shows 1/9 A1 lessons & 8 XP after test runs).",
+  "rca of the issue": "C1/C2 short lessons: curriculum.py only defines 7 lessons for C1 (c1-l1..c1-l7) and 7 for C2 (c2-l1..c2-l7). Fix: append 1-3 more lessons each in CURRICULUM list."
+}
