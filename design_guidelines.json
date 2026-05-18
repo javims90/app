@@ -1,0 +1,84 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 3 (Pastel & Soft) mixed with Vibrant Play",
+  "design_philosophy": "Moderno y elegante (Modern and elegant). Combines soft, friendly pastel backgrounds with vibrant, energetic primary colors for gamification. Highly polished, with soft rounded corners, clean layouts, and playful micro-interactions. Emphasizes clarity and motivation without looking childish.",
+  "colors": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "primary": "#4F46E5",
+    "primary_hover": "#4338CA",
+    "secondary": "#14B8A6",
+    "accent_yellow": "#FBBF24",
+    "accent_orange": "#F97316",
+    "accent_green": "#22C55E",
+    "accent_red": "#EF4444",
+    "text_primary": "#0F172A",
+    "text_secondary": "#64748B",
+    "border": "#E2E8F0",
+    "levels": {
+      "A1": "#3B82F6",
+      "A2": "#14B8A6",
+      "B1": "#F59E0B",
+      "B2": "#F97316",
+      "C1": "#8B5CF6",
+      "C2": "#EC4899"
+    }
+  },
+  "typography": {
+    "headings": "Outfit",
+    "body": "Figtree",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl font-bold tracking-tight text-slate-900",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight text-slate-900",
+      "h3": "text-xl sm:text-2xl font-semibold text-slate-800",
+      "body": "text-base text-slate-600 leading-relaxed",
+      "buttons": "font-bold tracking-wide"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-6, p-8 for cards. gap-6 for tight grids, gap-12 for sections.",
+    "border_radius": "rounded-3xl for main cards, rounded-2xl for buttons and inner elements, rounded-full for pills and progress bars.",
+    "shadows": "shadow-sm for resting cards, shadow-[0_8px_30px_rgb(0,0,0,0.06)] for elevated/hovered elements. Use a slightly pronounced bottom border (e.g. border-b-4) on primary buttons to mimic a tactile 'pressable' feel."
+  },
+  "components": {
+    "buttons": "Solid backgrounds for primary actions, heavy padding (px-8 py-4), rounded-2xl. Include a thicker bottom border (border-b-4) that shrinks on active (active:border-b-0 active:translate-y-1) for a satisfying tactile press.",
+    "lesson_cards": "White background, distinct border colored by level or soft border-slate-200. On hover: translate-y-[-4px], elevate shadow. Include progress rings or bars.",
+    "sidebar": "Desktop: Fixed left sidebar (w-64 or w-72) with Logo, Navigation Links, Daily Streak, User Profile. Mobile: Bottom navigation bar with icons.",
+    "progress_bars": "Thick (h-4) rounded-full background in slate-100, with an animated width foreground in the corresponding level/accent color.",
+    "quiz_options": "Selectable cards for answers. Default: white bg, slate-200 border, hover:bg-slate-50. When selected: border-primary bg-primary/5. When correct: border-accent_green bg-accent_green/10 text-accent_green. When wrong: border-accent_red bg-accent_red/10 text-accent_red."
+  },
+  "animations": {
+    "microinteractions": "Hover scaling (hover:scale-105 for icons/medals), active pressing (active:scale-95).",
+    "page_transitions": "Framer motion fade and slide up (y: 20, opacity: 0 to y: 0, opacity: 1).",
+    "gamification": "Confetti or scale pop for correct answers. Star and medal icons should have a pulsing animation when newly earned."
+  },
+  "media": [
+    {
+      "category": "hero_illustration",
+      "url": "https://static.prod-images.emergentagent.com/jobs/8c4202e7-2d5b-4349-9f45-cbd113c23ba4/images/98e652b46acc9fcb6fe7522b376c45c479d0983c2c96bb523fd5d179e8f10dde.png",
+      "description": "Cute friendly learning mascot. Use on Landing page hero section."
+    },
+    {
+      "category": "achievements_trophy",
+      "url": "https://static.prod-images.emergentagent.com/jobs/8c4202e7-2d5b-4349-9f45-cbd113c23ba4/images/3673085db8f5b9113ee52512bc4fbbb9edfca8b8cf9b18c78ffd4c5a5695d710.png",
+      "description": "Gold trophy and floating stars. Use on Profile/Achievements page or 'Level Complete' modals."
+    },
+    {
+      "category": "abstract_learning_bg",
+      "url": "https://static.prod-images.emergentagent.com/jobs/8c4202e7-2d5b-4349-9f45-cbd113c23ba4/images/1816d41bb8c8cd5134961ccd893908177a084de5555e563a3675790a5078dc67.png",
+      "description": "Abstract alphabet geometric shapes. Use as background accent or on Level overview headers."
+    }
+  ],
+  "iconography": "lucide-react. Use thick strokes (strokeWidth={2.5}) for a friendly, modern, slightly chunky look.",
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Install 'framer-motion' for UI animations and gamification feedback.",
+    "Install 'canvas-confetti' for reward moments (e.g., finishing a lesson).",
+    "Use Tailwind for all styling. Import fonts Outfit and Figtree from Google Fonts in index.css.",
+    "Ensure static content is well-structured for 8-10 lessons per level, including mini-projects. ALL LEVELS (A1-C2) MUST BE VISIBLE AND UNLOCKED FROM THE START.",
+    "The UI should be Bilingual (Spanish text as primary UI language, English for the actual learning content/exercises).",
+    "Build a robust Sidebar layout for navigation that converts to a Bottom Nav on small screens.",
+    "Apply the respective level colors to lesson cards and progress bars to create distinct visual sections.",
+    "Add 'data-testid' to all interactive and key informational elements (buttons, inputs, quiz options)."
+  ]
+}
